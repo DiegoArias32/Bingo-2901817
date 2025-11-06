@@ -8,11 +8,12 @@
     <script src="bootstrap/js/bootstrap.js"></script>
     <script src="bootstrap/js/bootstrap.bundle.js"></script>
     <link rel="stylesheet" href="fontawesome/css/all.css">
-
     <link rel="stylesheet" href="css/estilos.css">
 </head>
-<img src="./img/bingo-title.png" alt="Titulo bingo" title="Palabra bingo con diferentes colores" class="header__title js-header__title">
 <body>
+    <div class="header-container">
+        <img src="./img/bingo-title.png" alt="Titulo bingo" title="Palabra bingo con diferentes colores" class="header__title js-header__title">
+    </div>
     <div class="container">
         <div class="forma row col-10">
           <div class="formulario col-7">
@@ -64,40 +65,54 @@
                   </div>
                 </div>
               </div>
-              <div class="col-12">
-                <button id="play-button">Play</button>
-                <button id="stop-button" disabled>Stop</button>                
+              <div class="col-12 button-container">
+                <button id="play-button" class="btn-game">
+                  <i class="fas fa-play"></i> Play
+                </button>
+                <button id="stop-button" class="btn-game" disabled>
+                  <i class="fas fa-stop"></i> Stop
+                </button>
+                <button id="reset-button" class="btn-game btn-reset">
+                  <i class="fas fa-redo"></i> Reiniciar
+                </button>
               </div>
             </form>
           </div>
-          <div class="respuesta col-3">
-            <span class="titulo-bingo-2">B</span>
-            <div id="respuesta-B"></div>
-            <speech id="speech-B"></speech>
-          </div>
-          
-          <div class="respuesta col-3">
-            <span class="titulo-bingo-2">I</span>
-            <div id="respuesta-I"></div>
-            <speech id="speech-I"></speech>
-          </div>
-          
-          <div class="respuesta col-3">
-            <span class="titulo-bingo-2">N</span>
-            <div id="respuesta-N"></div>
-            <speech id="speech-N"></speech>
-          </div>
-          
-          <div class="respuesta col-3">
-            <span class="titulo-bingo-2">G</span>
-            <div id="respuesta-G"></div>
-            <speech id="speech-G"></speech>
-          </div>
-          
-          <div class="respuesta col-3">
-            <span class="titulo-bingo-2">O</span>
-            <div id="respuesta-O"></div>
-            <speech id="speech-O"></speech>
+          <div class="numeros-generados col-5">
+            <h3 class="numeros-title">
+              <i class="fas fa-list-ol"></i> Números Generados
+            </h3>
+            <div class="numeros-container">
+              <div class="respuesta-column">
+                <span class="titulo-bingo-2">B</span>
+                <div id="respuesta-B" class="lista-numeros"></div>
+                <speech id="speech-B"></speech>
+              </div>
+
+              <div class="respuesta-column">
+                <span class="titulo-bingo-2">I</span>
+                <div id="respuesta-I" class="lista-numeros"></div>
+                <speech id="speech-I"></speech>
+              </div>
+
+              <div class="respuesta-column">
+                <span class="titulo-bingo-2">N</span>
+                <div id="respuesta-N" class="lista-numeros"></div>
+                <speech id="speech-N"></speech>
+              </div>
+
+              <div class="respuesta-column">
+                <span class="titulo-bingo-2">G</span>
+                <div id="respuesta-G" class="lista-numeros"></div>
+                <speech id="speech-G"></speech>
+              </div>
+
+              <div class="respuesta-column">
+                <span class="titulo-bingo-2">O</span>
+                <div id="respuesta-O" class="lista-numeros"></div>
+                <speech id="speech-O"></speech>
+              </div>
+            </div>
           </div>
         </div>   
     </div>

@@ -6,190 +6,542 @@
  * fecha: 27 de junio de 2024
  */
 
+/* CSS Variables para colores consistentes */
+:root {
+  --color-b: #0099cc;
+  --color-i: #ff9900;
+  --color-n: #33cc33;
+  --color-g: #6666cc;
+  --color-o: #ffcc00;
+  --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 8px 16px rgba(0, 0, 0, 0.15);
+  --shadow-heavy: 0 12px 24px rgba(0, 0, 0, 0.2);
+  --transition-fast: 0.2s ease;
+  --transition-medium: 0.3s ease;
+}
+
+/* Body styles */
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header Container */
+.header-container {
+  text-align: center;
+  margin-bottom: 30px;
+  animation: fadeInDown 0.6s ease;
+}
+
+.header__title {
+  width: 250px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  transition: transform var(--transition-medium);
+}
+
+.header__title:hover {
+  transform: scale(1.05) rotate(2deg);
+}
+
 /* Container styles */
 .container {
-    max-width: 76%;
-    margin: 10px auto;
-    padding: 20px;
-    background-color: #f7f7f7;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-  }
+  max-width: 90%;
+  margin: 0 auto;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: var(--shadow-heavy);
+  backdrop-filter: blur(10px);
+  animation: fadeInUp 0.6s ease;
+}
   
-  /* Title styles */
-  .titulo-bingo, .titulo-bingo-2 {
-    font-size: 36px;
-    font-weight: bold;
-    color: #333;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-    border-bottom: 2px solid #ccc;
+/* Title styles */
+.titulo-bingo {
+  font-size: 42px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+  padding: 15px 20px;
+  border-radius: 15px;
+  display: inline-block;
+  margin-bottom: 15px;
+  box-shadow: var(--shadow-medium);
+  transition: all var(--transition-medium);
+  animation: pulse 2s infinite;
+}
+
+.titulo-bingo:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: var(--shadow-heavy);
+}
+
+.titulo-bingo-2 {
+  font-size: 28px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+  padding: 10px 18px;
+  border-radius: 12px;
+  display: block;
+  text-align: center;
+  margin-bottom: 15px;
+  box-shadow: var(--shadow-light);
+  transition: all var(--transition-fast);
+}
+  
+/* Strikethrough text - números marcados */
+.tachado {
+  position: relative;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+  color: #fff !important;
+  text-decoration: none;
+  animation: markNumber 0.4s ease;
+  transform: scale(0.95);
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.3) !important;
+}
+
+.tachado::before {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 32px;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.7);
+  animation: checkmark 0.5s ease;
+}
+  
+/* Cell styles */
+.celda, .B, .I, .N, .G, .O {
+  width: 65px;
+  height: 65px;
+  margin: 6px;
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+  font-size: 26px;
+  font-weight: 900;
+  color: #fff;
+  text-align: center;
+  box-shadow: var(--shadow-light);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.celda::before, .B::before, .I::before, .N::before, .G::before, .O::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: left 0.3s ease;
+}
+
+.celda:hover::before, .B:hover::before, .I:hover::before,
+.N:hover::before, .G:hover::before, .O:hover::before {
+  left: 100%;
+}
+
+.celda:hover, .B:hover, .I:hover, .N:hover, .G:hover, .O:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: var(--shadow-medium);
+}
+
+.celda:active, .B:active, .I:active, .N:active, .G:active, .O:active {
+  transform: translateY(-2px) scale(1.02);
+}
+  
+/* Letter-specific styles con gradientes */
+.B {
+  background: linear-gradient(135deg, #0099cc 0%, #0077aa 100%);
+  border-color: #006688;
+}
+
+.I {
+  background: linear-gradient(135deg, #ff9900 0%, #e68800 100%);
+  border-color: #cc7700;
+}
+
+.N {
+  background: linear-gradient(135deg, #33cc33 0%, #28a428 100%);
+  border-color: #208820;
+}
+
+.G {
+  background: linear-gradient(135deg, #6666cc 0%, #5555aa 100%);
+  border-color: #444488;
+}
+
+.O {
+  background: linear-gradient(135deg, #ffcc00 0%, #e6b800 100%);
+  border-color: #cc9900;
+}
+
+/* Estilos para las letras del título según su columna */
+.titulo-bingo:nth-child(1) {
+  background: linear-gradient(135deg, var(--color-b) 0%, #0077aa 100%);
+}
+
+.celda p, .B p, .I p, .N p, .G p, .O p {
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+  
+/* Form styles */
+.forma {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.formulario {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: var(--shadow-light);
+  flex: 1;
+  min-width: 400px;
+}
+
+/* Números Generados Section */
+.numeros-generados {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 240, 255, 0.9) 100%);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow-medium);
+  flex: 1;
+  min-width: 350px;
+  max-width: 500px;
+}
+
+.numeros-title {
+  text-align: center;
+  color: #667eea;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.numeros-container {
+  display: flex;
+  gap: 10px;
+  justify-content: space-around;
+}
+
+.respuesta-column {
+  flex: 1;
+  min-width: 60px;
+}
+
+.lista-numeros {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+  padding: 10px 5px;
+  min-height: 200px;
+  max-height: 400px;
+  overflow-y: auto;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.lista-numeros li {
+  list-style: none;
+  padding: 8px;
+  margin: 5px 0;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 18px;
+  box-shadow: var(--shadow-light);
+  animation: slideIn 0.3s ease;
+  transition: all var(--transition-fast);
+}
+
+.lista-numeros li:hover {
+  transform: translateX(3px);
+  box-shadow: var(--shadow-medium);
+}
+
+
+/* Container para botones */
+.button-container {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+/* Estilos generales para los botones */
+.btn-game {
+  font-size: 18px;
+  font-weight: bold;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #fff;
+  box-shadow: var(--shadow-light);
+  transition: all var(--transition-medium);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-game i {
+  font-size: 20px;
+}
+
+.btn-game::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.5s, height 0.5s;
+}
+
+.btn-game:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Botón Play */
+#play-button {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+}
+
+#play-button:hover {
+  background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-medium);
+}
+
+#play-button:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+#play-button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  background: linear-gradient(135deg, #a0a0a0 0%, #888888 100%);
+}
+
+/* Botón Stop */
+#stop-button {
+  background: linear-gradient(135deg, #FF6B9D 0%, #FF3366 100%);
+}
+
+#stop-button:hover {
+  background: linear-gradient(135deg, #FF3366 0%, #CC0044 100%);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-medium);
+}
+
+#stop-button:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+#stop-button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  background: linear-gradient(135deg, #a0a0a0 0%, #888888 100%);
+}
+
+/* Botón Reset */
+.btn-reset {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.btn-reset:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-medium);
+}
+
+/* Scrollbar personalizada */
+.lista-numeros::-webkit-scrollbar {
+  width: 8px;
+}
+
+.lista-numeros::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+.lista-numeros::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 10px;
+}
+
+.lista-numeros::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    max-width: 95%;
     padding: 15px;
-    border-radius: 20px;
-    background-color: #f7f7f7;
-    display: inline-block;
-    margin: 0 auto;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    margin-bottom: 20px;
   }
-  
-  /* Strikethrough text */
-  .tachado {
-    text-decoration: line-through;
-    text-decoration-color: red;
-  }
-  
-  /* Bingo table styles */
-  .bingo-table {
-    border-collapse: separate;
-    border-spacing: 10px;
-    border-radius: 20px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    margin: 20px auto;
-  }
-  
-  .bingo-table th, .bingo-table td {
-    padding: 15px;
-    border: 1px solid #ddd;
-    width: 20%;
-    text-align: center;
-    border-radius: 10px;
-  }
-  
-  /* Cell styles */
-  .celda, .B, .I, .N, .G, .O {
-    width: 55px; /* Ancho de celda */
-    height: 55px; /* Alto de celda */
-    margin: 4px; /* Margen */
-    border: 2px solid #000; /* Borde */
-    border-radius: 15px; /* Radio de borde */
-    display: flex; /* Display flex para centrar contenido */
-    justify-content: center; /* Alinear contenido al centro */
-    align-items: center; /* Alinear contenido al centro */
-    background-color: #fff; /* Fondo blanco */
-    font-size: 24px; /* Tamaño de fuente */
-    font-weight: bold; /* Peso de fuente */
-    color: #333; /* Color de texto */
-    text-align: center; /* Alinear texto al centro */
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-  }
-  
-  .celda:hover, .B:hover, .I:hover, .N:hover, .G:hover, .O:hover {
-    background-color: #ccc; /* Fondo gris claro al pasar el mouse */
-    cursor: pointer; /* Cursor de mano */
-  }
-  
-  /* Letter-specific styles */
-  .B {
-    background-color: #0099cc; /* Fondo azul claro para la letra B */
-    color: #fff; /* Texto blanco */
-  }
-  
-  .I {
-    background-color: #ff9900; /* Fondo naranja claro para la letra I */
-    color: #fff; /* Texto blanco */
-  }
-  
-  .N {
-    background-color: #33cc33; /* Fondo verde claro para la letra N */
-    color: #fff; /* Texto blanco */
-  }
-  
-  .G {
-    background-color: #6666cc; /* Fondo azul oscuro para la letra G */
-    color: #fff; /* Texto blanco */
-  }
-  
-  .O {
-    background-color: #ffcc00; /* Fondo amarillo claro para la letra O */
-    color: #fff; /* Texto blanco */
-  }
-  
-  .celda p {
-    margin: 0;
-  }
-  
-  /* Form styles */
+
   .forma {
-    margin-top: 30px;
-    display: flex;
-    flex-wrap: nowrap;
-  }
-  
-  .formulario, .respuesta {
-
-    border-radius: 6px;
-    margin-left: 10px;
-    padding: 17px;
-  }
-  
-  .respuesta.col-3 {
-    width: 95px; /* ajusta el ancho a 150px */
-    flex-shrink: 0; /* evita que el elemento se reduzca demasiado */
-  }
-  
-  .header__title {
-    width: 200px;
-    font-size: 24px;
-    font-weight:bold;
-    margin-bottom: 10px;
-  }
-  
-  body {
-    background-image: linear-gradient(to bottom, #f7f7f7, #ccccff);
-    background-repeat: no-repeat;
-    height: 100vh;
-    margin: 0;
+    flex-direction: column;
   }
 
+  .formulario, .numeros-generados {
+    min-width: 100%;
+  }
 
-  /* Estilos generales para los botones */
-button {
-    font-size: 18px;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+  .celda, .B, .I, .N, .G, .O {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
   }
-  
-  /* Estilos para el botón de play */
-  #play-button {
-    background-color: #4CAF50;
-    color: #fff;
-    transition: background-color 0.3s ease; /* Animación de fondo */
+
+  .titulo-bingo {
+    font-size: 32px;
   }
-  
-  #play-button:hover {
-    background-color: #3e8e41;
+
+  .btn-game {
+    padding: 12px 20px;
+    font-size: 16px;
   }
-  
-  #play-button:active {
-    transform: scale(0.9); /* Animación de presión */
+}
+
+/* ==================== ANIMACIONES ==================== */
+
+/* Fade In Down para el header */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
   }
-  
-  #play-button[disabled] {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transition: opacity 0.3s ease; /* Animación de opacidad */
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-  
-  /* Estilos para el botón de stop */
-  #stop-button {
-    background-color: #FF69B4;
-    color: #fff;
-    transition: background-color 0.3s ease; /* Animación de fondo */
+}
+
+/* Fade In Up para el contenedor */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
   }
-  
-  #stop-button:hover {
-    background-color: #FF3737;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-  
-  #stop-button:active {
-    transform: scale(0.9); /* Animación de presión */
+}
+
+/* Animación de pulso para los títulos */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
   }
-  
-  #stop-button[disabled] {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transition: opacity 0.3s ease; /* Animación de opacidad */
+  50% {
+    transform: scale(1.02);
   }
+}
+
+/* Animación cuando se marca un número */
+@keyframes markNumber {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15) rotate(5deg);
+  }
+  100% {
+    transform: scale(0.95);
+  }
+}
+
+/* Animación del checkmark */
+@keyframes checkmark {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+  100% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Animación de entrada para los números generados */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Animación de brillo para números recién generados */
+@keyframes shine {
+  0% {
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+  }
+}
+
+/* Animación de victoria BINGO */
+@keyframes bingo {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.1) rotate(-5deg);
+  }
+  75% {
+    transform: scale(1.1) rotate(5deg);
+  }
+}
+
+/* Clase para aplicar animación de brillo a números nuevos */
+.numero-nuevo {
+  animation: shine 1.5s ease-in-out;
+}
+
+/* Animación de celebración cuando hay BINGO */
+.bingo-win {
+  animation: bingo 0.5s ease-in-out 3;
+}

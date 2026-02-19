@@ -120,7 +120,11 @@ function generarNumero() {
   const speech = document.getElementById(speechId);
   const elementoLista = document.createElement('li');
   elementoLista.innerHTML = `<span>${letra}</span> <span>${numero}</span>`;
+  elementoLista.classList.add('numero-nuevo');
   respuesta.appendChild(elementoLista);
+
+  // Scroll automático para mostrar el último número
+  respuesta.scrollTop = respuesta.scrollHeight;
 
   // Sintetizar voz
   const utterance = new SpeechSynthesisUtterance(`${letra} ${numero}`);
@@ -141,7 +145,38 @@ document.getElementById('stop-button').addEventListener('click', () => {
   clearInterval(intervalId);
   document.getElementById('play-button').disabled = false;
   document.getElementById('stop-button').disabled = true;
+});
 
+// Funcionalidad del botón Reset
+document.getElementById('reset-button').addEventListener('click', () => {
+  // Detener el juego si está en curso
+  clearInterval(intervalId);
+  document.getElementById('play-button').disabled = false;
+  document.getElementById('stop-button').disabled = true;
+
+  // Limpiar números generados
+  numerosGenerados = [];
+
+  // Limpiar todas las listas de números
+  document.getElementById('respuesta-B').innerHTML = '';
+  document.getElementById('respuesta-I').innerHTML = '';
+  document.getElementById('respuesta-N').innerHTML = '';
+  document.getElementById('respuesta-G').innerHTML = '';
+  document.getElementById('respuesta-O').innerHTML = '';
+
+  // Limpiar el cartón anterior
+  carton = [];
+
+  // Quitar clase tachado de todas las celdas
+  const celdasCarton = document.querySelectorAll('.B,.I,.N,.G,.O');
+  celdasCarton.forEach(celda => {
+    celda.classList.remove('tachado');
+  });
+
+  // Reinicializar el cartón con nuevos números
+  inicializarCarton();
+
+  console.log('Juego reiniciado');
 });
 
 
@@ -154,9 +189,22 @@ function verificarBingo() {
     }
   });
   if (todasTachadas) {
-    alert('BINGO!!');
-    reproducirCancion();
-    gritarBingo();
+    // Detener el juego
+    clearInterval(intervalId);
+    document.getElementById('play-button').disabled = false;
+    document.getElementById('stop-button').disabled = true;
+
+    // Agregar animación de victoria a todas las celdas
+    celdasCarton.forEach(celda => {
+      celda.classList.add('bingo-win');
+    });
+
+    // Mostrar alerta con un pequeño delay para que se vea la animación
+    setTimeout(() => {
+      alert('¡¡¡BINGO!!! 🎉🎊');
+      reproducirCancion();
+      gritarBingo();
+    }, 500);
   }
 }
 
